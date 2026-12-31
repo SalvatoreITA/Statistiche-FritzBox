@@ -1,0 +1,202 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "New FritzBox",
+        "description": "Pick a name and select your FritzBox from the official FRITZ!Box Tools integration: its entities are detected automatically. Leave the FritzBox empty to pick them by hand in the next step.",
+        "data": {
+          "nome": "Name",
+          "fritzbox": "FritzBox (FRITZ!Box Tools integration)"
+        }
+      },
+      "entita": {
+        "title": "FritzBox entities",
+        "description": "Check the detected entities. Only the connection is required: empty fields do not create the related sensors (noise margin and attenuation only exist on ADSL/VDSL).",
+        "data": {
+          "connessione": "Connection (binary sensor)",
+          "ip_esterno": "External IP",
+          "ultimo_riavvio": "Last restart",
+          "uptime_connessione": "Connection uptime",
+          "firmware": "FRITZ!OS update (update)",
+          "download": "Download throughput",
+          "upload": "Upload throughput",
+          "portante_download": "Max connection download throughput",
+          "portante_upload": "Max connection upload throughput",
+          "rumore_download": "Link download noise margin (ADSL/VDSL)",
+          "rumore_upload": "Link upload noise margin (ADSL/VDSL)",
+          "attenuazione_download": "Link download power attenuation (ADSL/VDSL)",
+          "attenuazione_upload": "Link upload power attenuation (ADSL/VDSL)",
+          "pulsante_riconnetti": "Reconnect button",
+          "pulsante_riavvia": "Reboot button",
+          "pulsante_pulizia": "Cleanup button"
+        }
+      }
+    },
+    "error": {
+      "nome_vuoto": "Enter a name."
+    },
+    "abort": {
+      "already_configured": "A FritzBox with this name already exists."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Edit FritzBox entities",
+        "description": "Empty fields do not create the related sensors.",
+        "data": {
+          "connessione": "Connection (binary sensor)",
+          "ip_esterno": "External IP",
+          "ultimo_riavvio": "Last restart",
+          "uptime_connessione": "Connection uptime",
+          "firmware": "FRITZ!OS update (update)",
+          "download": "Download throughput",
+          "upload": "Upload throughput",
+          "portante_download": "Max connection download throughput",
+          "portante_upload": "Max connection upload throughput",
+          "rumore_download": "Link download noise margin (ADSL/VDSL)",
+          "rumore_upload": "Link upload noise margin (ADSL/VDSL)",
+          "attenuazione_download": "Link download power attenuation (ADSL/VDSL)",
+          "attenuazione_upload": "Link upload power attenuation (ADSL/VDSL)",
+          "pulsante_riconnetti": "Reconnect button",
+          "pulsante_riavvia": "Reboot button",
+          "pulsante_pulizia": "Cleanup button"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "stato": {
+        "name": "Status",
+        "state": {
+          "online": "Online",
+          "offline": "Offline",
+          "non_disponibile": "Unavailable"
+        }
+      },
+      "ip_esterno": {
+        "name": "External IP"
+      },
+      "download": {
+        "name": "Download"
+      },
+      "upload": {
+        "name": "Upload"
+      },
+      "download_mb": {
+        "name": "Download MB/s"
+      },
+      "upload_mb": {
+        "name": "Upload MB/s"
+      },
+      "portante_download": {
+        "name": "Link download speed"
+      },
+      "portante_upload": {
+        "name": "Link upload speed"
+      },
+      "rumore_download": {
+        "name": "Download noise margin"
+      },
+      "rumore_upload": {
+        "name": "Upload noise margin"
+      },
+      "attenuazione_download": {
+        "name": "Download attenuation"
+      },
+      "attenuazione_upload": {
+        "name": "Upload attenuation"
+      },
+      "ultimo_riavvio": {
+        "name": "Last restart"
+      },
+      "connessione_attiva_dal": {
+        "name": "Connected since"
+      },
+      "firmware_installato": {
+        "name": "Installed firmware"
+      },
+      "firmware_disponibile": {
+        "name": "Available firmware"
+      },
+      "disconnessioni_oggi": {
+        "name": "Disconnections today"
+      },
+      "disconnessioni_totali": {
+        "name": "Total disconnections"
+      },
+      "ultima_disconnessione": {
+        "name": "Last disconnection"
+      },
+      "durata_ultima_disconnessione": {
+        "name": "Last disconnection duration"
+      },
+      "cambi_ip": {
+        "name": "IP changes"
+      },
+      "ultimo_cambio_ip": {
+        "name": "Last IP change"
+      },
+      "data_reset": {
+        "name": "Statistics reset date"
+      }
+    },
+    "binary_sensor": {
+      "connessione": {
+        "name": "Connection"
+      },
+      "aggiornamento_firmware": {
+        "name": "Firmware update"
+      }
+    },
+    "button": {
+      "riconnetti": {
+        "name": "Reconnect"
+      },
+      "riavvia": {
+        "name": "Reboot"
+      },
+      "pulizia": {
+        "name": "Cleanup"
+      },
+      "reset_statistiche": {
+        "name": "Reset statistics"
+      }
+    },
+    "switch": {
+      "notifica_push": {
+        "name": "Push notification"
+      },
+      "notifica_google": {
+        "name": "Google notification"
+      },
+      "notifica_alexa": {
+        "name": "Alexa notification"
+      },
+      "notifica_cambio_ip": {
+        "name": "IP change notification"
+      }
+    },
+    "time": {
+      "orario_inizio_notifiche": {
+        "name": "Notifications start time"
+      },
+      "orario_fine_notifiche": {
+        "name": "Notifications end time"
+      }
+    }
+  },
+  "services": {
+    "reset_statistiche": {
+      "name": "Reset statistics",
+      "description": "Reset disconnection and IP change counters. Without a FritzBox, resets all.",
+      "fields": {
+        "config_entry_id": {
+          "name": "FritzBox",
+          "description": "FritzBox to reset (empty = all)."
+        }
+      }
+    }
+  }
+}
