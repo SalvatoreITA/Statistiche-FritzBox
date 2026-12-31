@@ -1,0 +1,185 @@
+blueprint:
+  name: "DomHouse – Notifiche Statistiche FritzBox"
+  description: >
+    Un'unica automazione per TUTTI i FritzBox di Statistiche FritzBox.
+
+    Avvisa quando la **connessione internet viene ripristinata** (con portante,
+    IP e durata del disservizio) e quando **cambia l'indirizzo IP pubblico**.
+
+    I canali si attivano dagli switch *Notifica push / Google / Alexa / cambio IP*
+    del dispositivo; gli avvisi vocali rispettano la fascia oraria impostata
+    nelle entità *Orario inizio/fine notifiche*. Il cambio IP è solo push.
+
+    👨‍💻 **Sviluppatore**: Salvatore Lentini
+
+    🌐 **Sito Web**: [www.domhouse.it](https://www.domhouse.it)
+  domain: automation
+  author: DomHouse.it
+  source_url: https://github.com/SalvatoreITA/Statistiche-FritzBox/blob/main/blueprints/automation/domhouse/statistiche_fritzbox_notifiche.yaml
+  input:
+    dispositivi:
+      name: FritzBox (opzionale)
+      description: Limita le notifiche a questi FritzBox. Vuoto = tutti.
+      default: []
+      selector:
+        device:
+          multiple: true
+          filter:
+            - integration: statistiche_fritzbox
+    notify_devices:
+      name: Dispositivi notifica push (App Home Assistant)
+      description: >
+        Seleziona dalla tendina uno o più smartphone/tablet configurati con l'app Home Assistant.
+      default: []
+      selector:
+        device:
+          integration: mobile_app
+          multiple: true
+    notify_service:
+      name: Altri servizi notifica push (Opzionale / Avanzato)
+      description: >
+        Usa questo campo solo per servizi notify non legati all'app (es. Telegram, gruppi notify).
+        Scrivi il nome e premi Invio. Lascia vuoto se usi già la tendina qui sopra.
+      default: []
+      selector:
+        select:
+          options: []
+          multiple: true
+          custom_value: true
+    google_tts:
+      name: Motore TTS per Google
+      description: Es. tts.google_translate_it_it
+      default: ""
+      selector:
+        entity:
+          filter:
+            - domain: tts
+          multiple: false
+    google_players:
+      name: Media player Google
+      default: []
+      selector:
+        entity:
+          filter:
+            - domain: media_player
+          multiple: true
+    alexa_players:
+      name: Media player Alexa (Alexa Media Player)
+      default: []
+      selector:
+        entity:
+          filter:
+            - domain: media_player
+              integration: alexa_media
+          multiple: true
+
+mode: queued
+max: 20
+max_exceeded: silent
+
+trigger:
+  - platform: event
+    event_type: statistiche_fritzbox_evento
+
+variables:
+  dispositivi: !input dispositivi
+  dev_push: !input notify_devices
+  svc_push: !input notify_service
+  # Converte i dispositivi scelti dalla tendina in servizi notify.mobile_app_...
+  dev_push_list: >-
+    {% set ns = namespace(services=[]) %}
+    {% for dev in dev_push or [] %}
+      {% set dev_name = device_attr(dev, 'name') %}
+      {% if dev_name %}
+        {% set ns.services = ns.services + ['notify.mobile_app_' ~ slugify(dev_name)] %}
+      {% endif %}
+    {% endfor %}
+    {{ ns.services }}
+  # Servizi scritti a mano: accetta anche senza "notify." davanti
+  manual_push_list: >-
+    {% set s = svc_push or [] %}
+    {% if s is string %}{% set s = s.split(',') %}{% endif %}
+    {% set ns = namespace(services=[]) %}
+    {% for x in s | map('trim') | reject('eq', '') %}
+      {% set ns.services = ns.services + [x if x.startswith('notify.') else 'notify.' ~ x] %}
+    {% endfor %}
+    {{ ns.services }}
+  push_list: "{{ (dev_push_list + manual_push_list) | unique | list }}"
+  google_tts: !input google_tts
+  google_players: !input google_players
+  alexa_players: !input alexa_players
+  ev: "{{ trigger.event.data }}"
+  filtro_ok: >-
+    {% set ns = namespace(ok=(dispositivi | count == 0)) %}
+    {% for dev in dispositivi %}
+      {% for id in device_attr(dev, 'identifiers') or [] %}
+        {% if id[1] == ev.entry_id %}{% set ns.ok = true %}{% endif %}
+      {% endfor %}
+    {% endfor %}
+    {{ ns.ok }}
+
+condition:
+  - condition: template
+    value_template: "{{ filtro_ok }}"
+
+action:
+  - parallel:
+      # ---------------- Push
+      - if:
+          - condition: template
+            value_template: "{{ ev.notifica_push and push_list | count > 0 }}"
+        then:
+          - repeat:
+              for_each: "{{ push_list }}"
+              sequence:
+                - if:
+                    - condition: template
+                      value_template: "{{ repeat.item.startswith('notify.mobile_app_') }}"
+                  then:
+                    # App Home Assistant: priorità alta e consegna immediata,
+                    # così arriva anche col telefono in standby (di notte)
+                    - action: "{{ repeat.item }}"
+                      continue_on_error: true
+                      data:
+                        title: "{{ ev.titolo }}"
+                        message: "{{ ev.messaggio }}"
+                        data:
+                          priority: high
+                          ttl: 0
+                          push:
+                            interruption-level: time-sensitive
+                  else:
+                    - action: "{{ repeat.item }}"
+                      continue_on_error: true
+                      data:
+                        title: "{{ ev.titolo }}"
+                        message: "{{ ev.messaggio }}"
+
+      # ---------------- Google (solo in fascia oraria)
+      - if:
+          - condition: template
+            value_template: >
+              {{ ev.notifica_google and ev.in_fascia
+                 and google_tts not in [none, '', []] and google_players | count > 0 }}
+        then:
+          - action: tts.speak
+            continue_on_error: true
+            target:
+              entity_id: "{{ google_tts }}"
+            data:
+              media_player_entity_id: "{{ google_players }}"
+              message: "{{ ev.messaggio_vocale }}"
+
+      # ---------------- Alexa (solo in fascia oraria)
+      - if:
+          - condition: template
+            value_template: "{{ ev.notifica_alexa and ev.in_fascia and alexa_players | count > 0 }}"
+        then:
+          - action: notify.alexa_media
+            continue_on_error: true
+            data:
+              target: "{{ alexa_players }}"
+              message: "{{ ev.messaggio_vocale }}"
+              data:
+                type: announce
+                method: spoken
