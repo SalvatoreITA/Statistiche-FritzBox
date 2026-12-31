@@ -1,0 +1,14 @@
+{
+  "domain": "statistiche_fritzbox",
+  "name": "Statistiche FritzBox",
+  "after_dependencies": ["fritz"],
+  "codeowners": ["@SalvatoreITA"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/SalvatoreITA/Statistiche-FritzBox",
+  "integration_type": "device",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/SalvatoreITA/Statistiche-FritzBox/issues",
+  "requirements": [],
+  "version": "2.0.1"
+}

@@ -1,0 +1,202 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nuovo FritzBox",
+        "description": "Dai un nome e scegli il tuo FritzBox tra quelli dell'integrazione ufficiale FRITZ!Box Tools: le entità vengono trovate da sole. Se lasci vuoto il FritzBox le scegli a mano nel passo successivo.",
+        "data": {
+          "nome": "Nome",
+          "fritzbox": "FritzBox (integrazione FRITZ!Box Tools)"
+        }
+      },
+      "entita": {
+        "title": "Entità del FritzBox",
+        "description": "Controlla le entità trovate. È obbligatoria solo la connessione: i campi lasciati vuoti non creano i relativi sensori (es. rumore e attenuazione esistono solo su ADSL/VDSL).",
+        "data": {
+          "connessione": "Connessione (binary sensor)",
+          "ip_esterno": "IP esterno",
+          "ultimo_riavvio": "Ultimo riavvio",
+          "uptime_connessione": "Tempo di attività della connessione",
+          "firmware": "Aggiornamento FRITZ!OS (update)",
+          "download": "Velocità effettiva di scaricamento",
+          "upload": "Velocità effettiva di caricamento",
+          "portante_download": "Velocità massima di scaricamento della connessione",
+          "portante_upload": "Velocità massima di caricamento della connessione",
+          "rumore_download": "Margine di rumore in download (ADSL/VDSL)",
+          "rumore_upload": "Margine di rumore in upload (ADSL/VDSL)",
+          "attenuazione_download": "Attenuazione in download (ADSL/VDSL)",
+          "attenuazione_upload": "Attenuazione in upload (ADSL/VDSL)",
+          "pulsante_riconnetti": "Pulsante Riconnetti",
+          "pulsante_riavvia": "Pulsante Riavvia",
+          "pulsante_pulizia": "Pulsante Pulizia"
+        }
+      }
+    },
+    "error": {
+      "nome_vuoto": "Inserisci un nome."
+    },
+    "abort": {
+      "already_configured": "Esiste già un FritzBox con questo nome."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Modifica entità del FritzBox",
+        "description": "I campi lasciati vuoti non creano i relativi sensori.",
+        "data": {
+          "connessione": "Connessione (binary sensor)",
+          "ip_esterno": "IP esterno",
+          "ultimo_riavvio": "Ultimo riavvio",
+          "uptime_connessione": "Tempo di attività della connessione",
+          "firmware": "Aggiornamento FRITZ!OS (update)",
+          "download": "Velocità effettiva di scaricamento",
+          "upload": "Velocità effettiva di caricamento",
+          "portante_download": "Velocità massima di scaricamento della connessione",
+          "portante_upload": "Velocità massima di caricamento della connessione",
+          "rumore_download": "Margine di rumore in download (ADSL/VDSL)",
+          "rumore_upload": "Margine di rumore in upload (ADSL/VDSL)",
+          "attenuazione_download": "Attenuazione in download (ADSL/VDSL)",
+          "attenuazione_upload": "Attenuazione in upload (ADSL/VDSL)",
+          "pulsante_riconnetti": "Pulsante Riconnetti",
+          "pulsante_riavvia": "Pulsante Riavvia",
+          "pulsante_pulizia": "Pulsante Pulizia"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "stato": {
+        "name": "Stato",
+        "state": {
+          "online": "Online",
+          "offline": "Offline",
+          "non_disponibile": "Non disponibile"
+        }
+      },
+      "ip_esterno": {
+        "name": "IP esterno"
+      },
+      "download": {
+        "name": "Download"
+      },
+      "upload": {
+        "name": "Upload"
+      },
+      "download_mb": {
+        "name": "Download MB/s"
+      },
+      "upload_mb": {
+        "name": "Upload MB/s"
+      },
+      "portante_download": {
+        "name": "Portante download"
+      },
+      "portante_upload": {
+        "name": "Portante upload"
+      },
+      "rumore_download": {
+        "name": "Margine rumore download"
+      },
+      "rumore_upload": {
+        "name": "Margine rumore upload"
+      },
+      "attenuazione_download": {
+        "name": "Attenuazione download"
+      },
+      "attenuazione_upload": {
+        "name": "Attenuazione upload"
+      },
+      "ultimo_riavvio": {
+        "name": "Ultimo riavvio"
+      },
+      "connessione_attiva_dal": {
+        "name": "Connessione attiva dal"
+      },
+      "firmware_installato": {
+        "name": "Firmware installato"
+      },
+      "firmware_disponibile": {
+        "name": "Firmware disponibile"
+      },
+      "disconnessioni_oggi": {
+        "name": "Disconnessioni oggi"
+      },
+      "disconnessioni_totali": {
+        "name": "Disconnessioni totali"
+      },
+      "ultima_disconnessione": {
+        "name": "Ultima disconnessione"
+      },
+      "durata_ultima_disconnessione": {
+        "name": "Durata ultima disconnessione"
+      },
+      "cambi_ip": {
+        "name": "Cambi IP"
+      },
+      "ultimo_cambio_ip": {
+        "name": "Ultimo cambio IP"
+      },
+      "data_reset": {
+        "name": "Data reset statistiche"
+      }
+    },
+    "binary_sensor": {
+      "connessione": {
+        "name": "Connessione"
+      },
+      "aggiornamento_firmware": {
+        "name": "Aggiornamento firmware"
+      }
+    },
+    "button": {
+      "riconnetti": {
+        "name": "Riconnetti"
+      },
+      "riavvia": {
+        "name": "Riavvia"
+      },
+      "pulizia": {
+        "name": "Pulizia"
+      },
+      "reset_statistiche": {
+        "name": "Reset statistiche"
+      }
+    },
+    "switch": {
+      "notifica_push": {
+        "name": "Notifica push"
+      },
+      "notifica_google": {
+        "name": "Notifica Google"
+      },
+      "notifica_alexa": {
+        "name": "Notifica Alexa"
+      },
+      "notifica_cambio_ip": {
+        "name": "Notifica cambio IP"
+      }
+    },
+    "time": {
+      "orario_inizio_notifiche": {
+        "name": "Orario inizio notifiche"
+      },
+      "orario_fine_notifiche": {
+        "name": "Orario fine notifiche"
+      }
+    }
+  },
+  "services": {
+    "reset_statistiche": {
+      "name": "Reset statistiche",
+      "description": "Azzera disconnessioni e cambi IP. Senza FritzBox azzera tutti.",
+      "fields": {
+        "config_entry_id": {
+          "name": "FritzBox",
+          "description": "FritzBox da azzerare (vuoto = tutti)."
+        }
+      }
+    }
+  }
+}
