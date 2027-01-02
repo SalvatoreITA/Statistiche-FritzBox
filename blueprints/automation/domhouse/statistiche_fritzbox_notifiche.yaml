@@ -40,6 +40,7 @@ blueprint:
       description: >
         Usa questo campo solo per servizi notify non legati all'app (es. Telegram, gruppi notify).
         Scrivi il nome e premi Invio. Lascia vuoto se usi già la tendina qui sopra.
+        Per Telegram serve [Telegram Custom Notify](https://github.com/SalvatoreITA/Telegram-Custom).
       default: []
       selector:
         select:
